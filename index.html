@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plyo — Learn plyometrics, minus the video rabbit hole</title>
+  <meta name="description" content="Plyo teaches you plyometric movements step by step: one structured path from your first pogo hop to depth jumps, with no tutorial-hunting." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+                   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Small floating glass navbar -->
+  <header class="nav-wrap">
+    <nav class="nav glass" aria-label="Main">
+      <a href="#" class="logo" aria-label="Plyo home">
+        <span class="logo-mark">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 18 L10 6 L14 14 L20 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        Plyo
+      </a>
+      <ul class="nav-links">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#library">Moves</a></li>
+        <li><a href="#path">Path</a></li>
+      </ul>
+      <a href="#waitlist" class="btn btn-sm btn-primary">Get early access</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <h1 class="display reveal">
+          Jump higher.<br />
+          <span class="serif">Skip the</span> <span class="strike">47 tabs</span><br />
+          of tutorials.
+        </h1>
+        <p class="lead reveal">
+          Plyo teaches every plyometric move in one place: clear form cues, slow-motion
+          loops and a progression that adapts to you. No more piecing it together from random videos.
+        </p>
+        <div class="hero-cta reveal">
+          <a href="#waitlist" class="btn btn-primary">Start training free
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#how" class="btn btn-ghost">See how it works</a>
+        </div>
+        <ul class="hero-meta reveal">
+          <li><strong>60+</strong> moves</li>
+          <li><strong>4</strong> levels</li>
+          <li><strong>10 min</strong> sessions</li>
+        </ul>
+      </div>
+
+      <!-- Phone mockup -->
+      <div class="hero-visual reveal">
+        <div class="phone tilt">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="app-top">
+              <span class="app-chip">Level 2 · Reactive</span>
+              <span class="app-time" id="app-time">0:00</span>
+            </div>
+            <div class="stage">
+              <plyo-figure class="jumper" id="jumper" exercise="squat-jump" view="three-quarter" accent="#c8ff3d" aria-label="3D athlete performing a squat jump"></plyo-figure>
+              <div class="cue cue-1 glass" data-phase="land">Soft knees on landing</div>
+              <div class="cue cue-2 glass" data-phase="drive">Arms drive up</div>
+            </div>
+            <div class="app-title">
+              <h3>Squat Jump</h3>
+              <p>3 × 6 reps · 60s rest</p>
+            </div>
+            <div class="app-progress"><span id="app-progress"></span></div>
+            <div class="app-controls">
+              <button id="speed-btn" aria-label="Slow motion">0.5×</button>
+              <button class="play" id="play-btn" aria-label="Pause">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+              </button>
+              <button id="loop-btn" class="on" aria-label="Loop">Loop</button>
+            </div>
+          </div>
+        </div>
+        <div class="float-card glass fc-1">
+          <span class="fc-icon">⚡</span>
+          <div><strong>Ground contact</strong><small>0.21s · elite range</small></div>
+        </div>
+        <div class="float-card glass fc-2">
+          <span class="fc-icon">✓</span>
+          <div><strong>Form check passed</strong><small>Knees tracking over toes</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <section class="marquee" aria-label="Moves in the library">
+      <div class="marquee-track">
+        <span>Pogo Hops</span><span>Box Jumps</span><span>Broad Jumps</span><span>Depth Drops</span><span>Lateral Bounds</span><span>Tuck Jumps</span><span>Split Jumps</span><span>Skater Hops</span><span>Single-Leg Hops</span><span>Plyo Push-ups</span><span>Med-Ball Slams</span><span>Hurdle Hops</span>
+        <span aria-hidden="true">Pogo Hops</span><span aria-hidden="true">Box Jumps</span><span aria-hidden="true">Broad Jumps</span><span aria-hidden="true">Depth Drops</span><span aria-hidden="true">Lateral Bounds</span><span aria-hidden="true">Tuck Jumps</span><span aria-hidden="true">Split Jumps</span><span aria-hidden="true">Skater Hops</span><span aria-hidden="true">Single-Leg Hops</span><span aria-hidden="true">Plyo Push-ups</span><span aria-hidden="true">Med-Ball Slams</span><span aria-hidden="true">Hurdle Hops</span>
+      </div>
+    </section>
+
+    <!-- PROBLEM / SOLUTION -->
+    <section class="container compare">
+      <div class="section-head reveal">
+        <span class="eyebrow">The problem</span>
+        <h2>Learning plyo shouldn't feel like <span class="serif">detective work.</span></h2>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-card before reveal">
+          <h4>The old way</h4>
+          <ul>
+            <li>12 videos, 12 different cues for the same jump</li>
+            <li>Scrubbing through 15-minute intros to find 20 seconds of form</li>
+            <li>No idea what to do next or when you're ready</li>
+            <li>Sore knees from skipping the basics</li>
+          </ul>
+        </div>
+        <div class="compare-card after glass reveal">
+          <h4>With Plyo</h4>
+          <ul>
+            <li>One consistent coaching voice for every move</li>
+            <li>Looping clips with the key moment in slow motion</li>
+            <li>A progression that unlocks moves as you earn them</li>
+            <li>Landing mechanics first, so your joints stay happy</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENTO FEATURES -->
+    <section id="how" class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>Everything you need to master the move, <span class="serif">on one screen.</span></h2>
+      </div>
+
+      <div class="bento">
+        <article class="tile tile-lg glass tilt reveal">
+          <div class="tile-copy">
+            <h3>Slow-mo form loops</h3>
+            <p>Each move is broken into load, explode and land, with cues pinned to the exact frame they matter.</p>
+          </div>
+          <div class="phases">
+            <div class="phase"><span class="phase-num">01</span><span class="phase-name">Load</span><div class="phase-bar"><i style="--w:40%"></i></div></div>
+            <div class="phase"><span class="phase-num">02</span><span class="phase-name">Explode</span><div class="phase-bar"><i style="--w:85%"></i></div></div>
+            <div class="phase"><span class="phase-num">03</span><span class="phase-name">Land</span><div class="phase-bar"><i style="--w:60%"></i></div></div>
+          </div>
+        </article>
+
+        <article class="tile tile-tall glass tilt reveal">
+          <div class="tile-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Adaptive progressions</h3>
+          <p>Rate each set. Plyo decides whether to repeat, regress or unlock the next move.</p>
+        </article>
+
+        <article class="tile glass tilt reveal">
+          <div class="tile-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>10-minute sessions</h3>
+          <p>Short, high-quality blocks that fit before a run, a lift or a match.</p>
+        </article>
+
+        <article class="tile glass tilt reveal">
+          <div class="tile-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Sport-specific plans</h3>
+          <p>Basketball, volleyball, sprinting, football or general athleticism.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- MOVE LIBRARY with filter chips -->
+    <section id="library" class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">The library</span>
+        <h2>60+ moves. <span class="serif">One standard</span> of coaching.</h2>
+      </div>
+
+      <div class="chips reveal" role="tablist" aria-label="Filter moves by level">
+        <button class="chip active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="chip" data-filter="foundation" role="tab" aria-selected="false">Foundation</button>
+        <button class="chip" data-filter="reactive" role="tab" aria-selected="false">Reactive</button>
+        <button class="chip" data-filter="power" role="tab" aria-selected="false">Power</button>
+        <button class="chip" data-filter="elite" role="tab" aria-selected="false">Elite</button>
+      </div>
+
+      <div class="moves">
+        <article class="move glass" data-level="foundation"><span class="lvl">Foundation</span><h4>Snap-down</h4><p>Learn to absorb force fast</p><span class="move-meta">Lower body · 2 min</span></article>
+        <article class="move glass" data-level="foundation"><span class="lvl">Foundation</span><h4>Pogo Hops</h4><p>Ankle stiffness &amp; rhythm</p><span class="move-meta">Ankles · 3 min</span></article>
+        <article class="move glass" data-level="foundation"><span class="lvl">Foundation</span><h4>Squat Jump</h4><p>Pure concentric power</p><span class="move-meta">Full body · 3 min</span></article>
+        <article class="move glass" data-level="reactive"><span class="lvl">Reactive</span><h4>Lateral Bounds</h4><p>Frontal-plane control</p><span class="move-meta">Hips · 4 min</span></article>
+        <article class="move glass" data-level="reactive"><span class="lvl">Reactive</span><h4>Hurdle Hops</h4><p>Short ground contacts</p><span class="move-meta">Lower body · 4 min</span></article>
+        <article class="move glass" data-level="power"><span class="lvl">Power</span><h4>Box Jump</h4><p>Hip extension, safe landings</p><span class="move-meta">Full body · 5 min</span></article>
+        <article class="move glass" data-level="power"><span class="lvl">Power</span><h4>Broad Jump</h4><p>Horizontal force production</p><span class="move-meta">Posterior chain · 4 min</span></article>
+        <article class="move glass" data-level="elite"><span class="lvl">Elite</span><h4>Depth Jump</h4><p>Maximal reactive strength</p><span class="move-meta">Full body · 6 min</span></article>
+        <article class="move glass" data-level="elite"><span class="lvl">Elite</span><h4>Single-Leg Bounds</h4><p>Unilateral power &amp; stiffness</p><span class="move-meta">Lower body · 5 min</span></article>
+      </div>
+    </section>
+
+    <!-- STACKED SHOWCASE: progression path -->
+    <section id="path" class="container path">
+      <div class="section-head reveal">
+        <span class="eyebrow">Your path</span>
+        <h2>From first hop to depth jumps <span class="serif">in four stages.</span></h2>
+      </div>
+
+      <div class="stack">
+        <div class="stack-card" style="--i:0">
+          <div class="stack-num">01</div>
+          <div class="stack-body">
+            <span class="eyebrow">Weeks 1–2</span>
+            <h3>Foundation</h3>
+            <p>Landing mechanics, snap-downs and low-amplitude hops. You learn to stick the landing before you learn to fly.</p>
+          </div>
+          <div class="stack-tags"><span>Snap-down</span><span>Pogo</span><span>Squat Jump</span></div>
+        </div>
+        <div class="stack-card" style="--i:1">
+          <div class="stack-num">02</div>
+          <div class="stack-body">
+            <span class="eyebrow">Weeks 3–4</span>
+            <h3>Reactive</h3>
+            <p>Shorter ground contacts and multi-directional bounds, so your tendons learn to act like springs.</p>
+          </div>
+          <div class="stack-tags"><span>Lateral Bound</span><span>Hurdle Hop</span><span>Skater</span></div>
+        </div>
+        <div class="stack-card" style="--i:2">
+          <div class="stack-num">03</div>
+          <div class="stack-body">
+            <span class="eyebrow">Weeks 5–8</span>
+            <h3>Power</h3>
+            <p>Bigger heights and distances, with load that progresses only when your landings stay clean.</p>
+          </div>
+          <div class="stack-tags"><span>Box Jump</span><span>Broad Jump</span><span>Tuck Jump</span></div>
+        </div>
+        <div class="stack-card" style="--i:3">
+          <div class="stack-num">04</div>
+          <div class="stack-body">
+            <span class="eyebrow">Week 9+</span>
+            <h3>Elite</h3>
+            <p>Depth jumps and single-leg work for maximal reactive strength. Unlocked once you've earned it.</p>
+          </div>
+          <div class="stack-tags"><span>Depth Jump</span><span>SL Bound</span><span>Drop Jump</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="container faq-wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>Questions, <span class="serif">answered.</span></h2>
+      </div>
+      <div class="faq">
+        <details class="glass">
+          <summary>I've never done plyometrics. Is Plyo for me?</summary>
+          <p>Yes. Everyone starts at Foundation, which focuses on landing safely before jumping high. Plyo only unlocks harder moves once your check-ins show you're ready.</p>
+        </details>
+        <details class="glass">
+          <summary>Do I need equipment?</summary>
+          <p>Most of the library needs only floor space. A sturdy box or step opens up more moves, and Plyo swaps in alternatives if you don't have one.</p>
+        </details>
+        <details class="glass">
+          <summary>How is this different from YouTube?</summary>
+          <p>Every move is taught with the same structure and coaching language, sits inside a progression, and loops the moment that matters. You spend your time jumping instead of searching.</p>
+        </details>
+        <details class="glass">
+          <summary>How often should I train?</summary>
+          <p>Two to three short sessions a week with at least 48 hours between them. Plyo schedules this for you around your other training.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="waitlist" class="container">
+      <div class="cta reveal">
+        <div class="cta-glow" aria-hidden="true"></div>
+        <h2>Your best jump is <span class="serif">ten minutes</span> away.</h2>
+        <p>Join the waitlist and be first to train when Plyo launches.</p>
+        <form class="cta-form glass" id="waitlist-form">
+          <label for="email" class="sr-only">Email address</label>
+          <input id="email" type="email" placeholder="you@email.com" required autocomplete="email" />
+          <button type="submit" class="btn btn-primary">Get early access</button>
+        </form>
+        <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <a href="#" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 18 L10 6 L14 14 L20 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Plyo</a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#how">How it works</a>
+      <a href="#library">Moves</a>
+      <a href="#">Privacy</a>
+    </nav>
+    <small>© <span id="year"></span> Plyo. Train smart. Land soft.</small>
+  </footer>
+
+  <script type="module" src="plyo-figure.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
