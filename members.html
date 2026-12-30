@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Your moves · Plyo</title>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="nav-wrap">
+    <nav class="nav glass" aria-label="Main">
+      <a href="index.html" class="logo" aria-label="Plyo home"><span class="logo-mark"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 18 L10 6 L14 14 L20 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Plyo</a>
+      <span class="member-email" id="member-email"></span>
+      <button type="button" class="btn btn-sm btn-ghost" id="sign-out">Sign out</button>
+    </nav>
+  </header>
+
+  <main class="container members">
+    <div class="section-head">
+      <span class="eyebrow">Early access</span>
+      <h2>Your move <span class="serif">library.</span></h2>
+    </div>
+    <p class="member-status" id="member-status">Loading your moves…</p>
+    <div class="moves" id="member-moves"></div>
+  </main>
+
+  <dialog class="player glass" id="player" aria-labelledby="player-title">
+    <div class="player-head">
+      <h3 id="player-title"></h3>
+      <button type="button" class="player-close" id="player-close" aria-label="Close video">✕</button>
+    </div>
+    <div class="player-frame">
+      <video id="player-video" controls playsinline controlslist="nodownload noremoteplayback" disablepictureinpicture></video>
+      <span class="watermark" id="watermark" aria-hidden="true"></span>
+      <p class="player-error" id="player-error" hidden></p>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/members.js"></script>
+</body>
+</html>

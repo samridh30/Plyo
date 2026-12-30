@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Sign in · Plyo</title>
+</head>
+<body class="page-auth">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <main class="auth">
+    <div class="auth-card glass">
+      <a href="index.html" class="logo" aria-label="Plyo home"><span class="logo-mark"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 18 L10 6 L14 14 L20 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Plyo</a>
+      <h1>Welcome <span class="serif">back.</span></h1>
+      <p class="auth-sub">Plyo is invite-only while we're in early access. Enter the email you were invited with and we'll send you a sign-in link.</p>
+      <form id="login-form" class="auth-form">
+        <label for="login-email" class="sr-only">Email address</label>
+        <input id="login-email" name="email" type="email" placeholder="you@email.com" required autocomplete="email" />
+        <button type="submit" class="btn btn-primary">Email me a link</button>
+      </form>
+      <p class="form-note" id="login-note" role="status" aria-live="polite"></p>
+      <p class="auth-foot">Not invited yet? <a href="index.html#waitlist">Join the waitlist</a></p>
+    </div>
+  </main>
+
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>

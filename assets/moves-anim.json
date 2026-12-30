@@ -1,0 +1,522 @@
+{
+ "fps": 60,
+ "moves": {
+  "snap-down": {
+   "duration": 3.2,
+   "frames": 192,
+   "view": "side",
+   "fade": false,
+   "props": [],
+   "phases": [
+    {
+     "phase": "ready",
+     "at": 0.0,
+     "cue": "Stand tall, feet hip-width apart"
+    },
+    {
+     "phase": "rise",
+     "at": 0.3,
+     "cue": "Rise onto your toes and reach high"
+    },
+    {
+     "phase": "snap",
+     "at": 1.0,
+     "cue": "Snap your feet down to the floor, fast"
+    },
+    {
+     "phase": "land",
+     "at": 1.1,
+     "cue": "Land flat: hips back, chest over knees"
+    },
+    {
+     "phase": "hold",
+     "at": 1.4,
+     "cue": "Freeze in the athletic stance. Quiet feet"
+    },
+    {
+     "phase": "reset",
+     "at": 2.1,
+     "cue": "Stand tall and reset"
+    }
+   ],
+   "bounds": {
+    "min": [
+     -0.298,
+     0.004,
+     -0.574
+    ],
+    "max": [
+     0.298,
+     2.252,
+     0.748
+    ]
+   }
+  },
+  "pogo-hops": {
+   "duration": 3.53,
+   "frames": 212,
+   "view": "three-quarter",
+   "fade": false,
+   "props": [],
+   "phases": [
+    {
+     "phase": "ready",
+     "at": 0.0,
+     "cue": "Stand tall, elbows bent at 90 degrees"
+    },
+    {
+     "phase": "hop",
+     "at": 0.45,
+     "cue": "Bounce off the balls of your feet"
+    },
+    {
+     "phase": "stiff",
+     "at": 1.07,
+     "cue": "Stiff ankles: bounce like a spring"
+    },
+    {
+     "phase": "heels",
+     "at": 2.01,
+     "cue": "Heels never touch the floor"
+    },
+    {
+     "phase": "land",
+     "at": 2.78,
+     "cue": "Settle softly, heels down"
+    }
+   ],
+   "bounds": {
+    "min": [
+     -0.297,
+     0.004,
+     -0.0
+    ],
+    "max": [
+     0.297,
+     1.965,
+     0.522
+    ]
+   }
+  },
+  "squat-jump": {
+   "duration": 3.0,
+   "frames": 180,
+   "view": "three-quarter",
+   "fade": false,
+   "props": [],
+   "phases": [
+    {
+     "phase": "ready",
+     "at": 0.0,
+     "cue": "Feet hip-width, chest tall"
+    },
+    {
+     "phase": "load",
+     "at": 0.15,
+     "cue": "Hips back, arms swing back"
+    },
+    {
+     "phase": "drive",
+     "at": 0.62,
+     "cue": "Arms drive up"
+    },
+    {
+     "phase": "flight",
+     "at": 0.92,
+     "cue": "Full extension, toes pointed"
+    },
+    {
+     "phase": "land",
+     "at": 1.454,
+     "cue": "Soft knees on landing"
+    },
+    {
+     "phase": "reset",
+     "at": 1.754,
+     "cue": "Stand tall, reset"
+    }
+   ],
+   "bounds": {
+    "min": [
+     -0.298,
+     0.002,
+     -0.59
+    ],
+    "max": [
+     0.298,
+     2.609,
+     0.759
+    ]
+   }
+  },
+  "lateral-bounds": {
+   "duration": 3.4,
+   "frames": 204,
+   "view": "front",
+   "fade": false,
+   "props": [],
+   "phases": [
+    {
+     "phase": "ready",
+     "at": 0.0,
+     "cue": "Balance on your outside leg"
+    },
+    {
+     "phase": "load",
+     "at": 0.15,
+     "cue": "Sink into the hip, chest up"
+    },
+    {
+     "phase": "push",
+     "at": 0.4,
+     "cue": "Push sideways off the outside of your foot"
+    },
+    {
+     "phase": "flight",
+     "at": 0.55,
+     "cue": "Reach out with the other leg"
+    },
+    {
+     "phase": "land",
+     "at": 0.95,
+     "cue": "Land on one foot: knee over toes"
+    },
+    {
+     "phase": "stick",
+     "at": 1.12,
+     "cue": "Stick it for a beat"
+    },
+    {
+     "phase": "load",
+     "at": 1.85,
+     "cue": "Sink into the hip, chest up"
+    },
+    {
+     "phase": "push",
+     "at": 2.1,
+     "cue": "Push sideways off the outside of your foot"
+    },
+    {
+     "phase": "flight",
+     "at": 2.25,
+     "cue": "Reach out with the other leg"
+    },
+    {
+     "phase": "land",
+     "at": 2.65,
+     "cue": "Land on one foot: knee over toes"
+    },
+    {
+     "phase": "stick",
+     "at": 2.82,
+     "cue": "Stick it for a beat"
+    }
+   ],
+   "bounds": {
+    "min": [
+     -0.916,
+     -0.007,
+     -0.0
+    ],
+    "max": [
+     0.916,
+     1.965,
+     0.512
+    ]
+   }
+  },
+  "hurdle-hops": {
+   "duration": 3.92,
+   "frames": 235,
+   "view": "side",
+   "fade": true,
+   "props": [
+    "prop__hurdle-hops__0",
+    "prop__hurdle-hops__1",
+    "prop__hurdle-hops__2"
+   ],
+   "phases": [
+    {
+     "phase": "ready",
+     "at": 0.0,
+     "cue": "Stand tall behind the first hurdle"
+    },
+    {
+     "phase": "load",
+     "at": 0.25,
+     "cue": "Dip and swing your arms back"
+    },
+    {
+     "phase": "hop",
+     "at": 0.62,
+     "cue": "Explode up: knees toward your chest"
+    },
+    {
+     "phase": "contact",
+     "at": 1.26,
+     "cue": "Short, springy contacts"
+    },
+    {
+     "phase": "rhythm",
+     "at": 1.58,
+     "cue": "Pop off the floor. Don't sink"
+    },
+    {
+     "phase": "land",
+     "at": 2.62,
+     "cue": "Stick the last landing"
+    },
+    {
+     "phase": "reset",
+     "at": 3.32,
+     "cue": "Stand tall, walk back"
+    }
+   ],
+   "bounds": {
+    "min": [
+     -0.298,
+     0.001,
+     -0.545
+    ],
+    "max": [
+     0.298,
+     2.061,
+     2.696
+    ]
+   }
+  },
+  "box-jump": {
+   "duration": 4.4,
+   "frames": 264,
+   "view": "side",
+   "fade": false,
+   "props": [
+    "prop__box-jump__0"
+   ],
+   "phases": [
+    {
+     "phase": "ready",
+     "at": 0.0,
+     "cue": "Stand a short step from the box"
+    },
+    {
+     "phase": "load",
+     "at": 0.3,
+     "cue": "Hips back, arms swing back"
+    },
+    {
+     "phase": "drive",
+     "at": 0.85,
+     "cue": "Swing your arms up and jump"
+    },
+    {
+     "phase": "flight",
+     "at": 1.05,
+     "cue": "Pull your knees up"
+    },
+    {
+     "phase": "land",
+     "at": 1.53,
+     "cue": "Land soft and quiet, like a squat"
+    },
+    {
+     "phase": "stand",
+     "at": 1.8,
+     "cue": "Stand tall on the box"
+    },
+    {
+     "phase": "step",
+     "at": 2.7,
+     "cue": "Step down one foot at a time. Never jump down"
+    },
+    {
+     "phase": "reset",
+     "at": 3.6,
+     "cue": "Reset and breathe"
+    }
+   ],
+   "bounds": {
+    "min": [
+     -0.331,
+     -0.003,
+     -0.57
+    ],
+    "max": [
+     0.342,
+     2.285,
+     1.209
+    ]
+   }
+  },
+  "broad-jump": {
+   "duration": 3.5,
+   "frames": 210,
+   "view": "side",
+   "fade": true,
+   "props": [],
+   "phases": [
+    {
+     "phase": "ready",
+     "at": 0.0,
+     "cue": "Feet hip-width, toes at the line"
+    },
+    {
+     "phase": "load",
+     "at": 0.3,
+     "cue": "Hinge: hips back, arms way back"
+    },
+    {
+     "phase": "drive",
+     "at": 0.85,
+     "cue": "Swing forward and push the floor away"
+    },
+    {
+     "phase": "flight",
+     "at": 1.05,
+     "cue": "Pull your knees forward, reach with your heels"
+    },
+    {
+     "phase": "land",
+     "at": 1.53,
+     "cue": "Land with soft knees, hips back"
+    },
+    {
+     "phase": "stick",
+     "at": 1.78,
+     "cue": "Stick it. No extra steps"
+    },
+    {
+     "phase": "reset",
+     "at": 2.38,
+     "cue": "Stand tall, walk back"
+    }
+   ],
+   "bounds": {
+    "min": [
+     -0.298,
+     -0.007,
+     -0.554
+    ],
+    "max": [
+     0.298,
+     1.962,
+     1.906
+    ]
+   }
+  },
+  "depth-jump": {
+   "duration": 3.4,
+   "frames": 204,
+   "view": "side",
+   "fade": true,
+   "props": [
+    "prop__depth-jump__0"
+   ],
+   "phases": [
+    {
+     "phase": "ready",
+     "at": 0.0,
+     "cue": "Stand tall at the edge of the box"
+    },
+    {
+     "phase": "step",
+     "at": 0.45,
+     "cue": "Step off. Don't jump off"
+    },
+    {
+     "phase": "drop",
+     "at": 0.75,
+     "cue": "Drop with your legs ready, arms back"
+    },
+    {
+     "phase": "contact",
+     "at": 0.99,
+     "cue": "Hit and go: as little floor time as possible"
+    },
+    {
+     "phase": "flight",
+     "at": 1.21,
+     "cue": "Jump as high as you can"
+    },
+    {
+     "phase": "land",
+     "at": 1.78,
+     "cue": "Land soft and stick it"
+    },
+    {
+     "phase": "reset",
+     "at": 2.55,
+     "cue": "Stand tall, step back up"
+    }
+   ],
+   "bounds": {
+    "min": [
+     -0.298,
+     0.012,
+     -0.47
+    ],
+    "max": [
+     0.298,
+     2.621,
+     1.103
+    ]
+   }
+  },
+  "single-leg-bounds": {
+   "duration": 3.55,
+   "frames": 213,
+   "view": "side",
+   "fade": true,
+   "props": [],
+   "phases": [
+    {
+     "phase": "ready",
+     "at": 0.0,
+     "cue": "Balance on one leg, soft knee"
+    },
+    {
+     "phase": "load",
+     "at": 0.4,
+     "cue": "Sink and swing your arms back"
+    },
+    {
+     "phase": "bound",
+     "at": 0.7,
+     "cue": "Drive the free knee up and forward"
+    },
+    {
+     "phase": "contact",
+     "at": 1.12,
+     "cue": "Land on the same foot, under your hip"
+    },
+    {
+     "phase": "rhythm",
+     "at": 1.44,
+     "cue": "Push off again. Stay tall"
+    },
+    {
+     "phase": "land",
+     "at": 2.4,
+     "cue": "Stick the final landing"
+    },
+    {
+     "phase": "reset",
+     "at": 2.95,
+     "cue": "Both feet down, reset"
+    }
+   ],
+   "bounds": {
+    "min": [
+     -0.345,
+     -0.01,
+     -0.538
+    ],
+    "max": [
+     0.298,
+     2.017,
+     3.091
+    ]
+   }
+  }
+ }
+}

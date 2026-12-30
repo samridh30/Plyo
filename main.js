@@ -82,14 +82,6 @@ if (!reducedMotion) {
   updateStack();
 }
 
-// Waitlist form (front-end only: wire to your email provider / backend)
-document.getElementById("waitlist-form").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const input = document.getElementById("email");
-  document.getElementById("form-note").textContent = `You're on the list! We'll email ${input.value} when your spot opens.`;
-  input.value = "";
-});
-
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // 3D athlete in the hero: sync the app UI with the figure's movement phases
