@@ -1,0 +1,186 @@
+// Coaching content for each move in the library. The animation timing and
+// phase cues live in assets/moves-anim.json (exported from Blender).
+export const LEVELS = {
+  foundation: { label: 'Foundation', blurb: 'Learn to land before you learn to fly.' },
+  reactive: { label: 'Reactive', blurb: 'Quick, springy contacts with the floor.' },
+  power: { label: 'Power', blurb: 'Maximum effort, full recovery between reps.' },
+  elite: { label: 'Elite', blurb: 'High impact. Only after the earlier levels feel easy.' },
+};
+
+export const MOVES = [
+  {
+    slug: 'snap-down', title: 'Snap-down', level: 'foundation', summary: 'Learn to absorb force fast',
+    body: 'Lower body', minutes: 2, equipment: 'None',
+    why: 'Every jump ends in a landing. The snap-down teaches your body to catch itself fast and quietly, which protects your knees for everything that comes later.',
+    dose: '3 sets × 5 reps', rest: '45 s between sets',
+    steps: [
+      'Stand tall with your feet hip-width apart.',
+      'Rise onto your toes and reach both arms overhead.',
+      'Drive your arms down and snap your feet to the floor as fast as you can.',
+      'Land flat-footed in a half squat: hips back, chest over your knees, arms behind you.',
+      'Freeze for two seconds, then stand up and reset.',
+    ],
+    mistakes: [
+      ['Landing with straight legs', 'Let your knees and hips bend together so they share the load.'],
+      ['Knees caving in', 'Push your knees out so they point the same way as your toes.'],
+      ['Loud, slappy landing', 'Aim to be silent. Quiet feet means soft, controlled muscles.'],
+    ],
+    next: 'pogo-hops',
+  },
+  {
+    slug: 'pogo-hops', title: 'Pogo Hops', level: 'foundation', summary: 'Ankle stiffness & rhythm',
+    body: 'Ankles', minutes: 3, equipment: 'None',
+    why: 'Your ankles and calves act like springs. Pogo hops teach them to store and return energy, which is the engine behind fast running and every reactive jump.',
+    dose: '3 sets × 20 hops', rest: '60 s between sets',
+    steps: [
+      'Stand tall, with your elbows bent at 90 degrees.',
+      'Make small, quick hops using mostly your ankles. Knees stay almost straight.',
+      'Stay on the balls of your feet. Your heels never touch the floor.',
+      'Find a steady rhythm, like a skipping rope.',
+      'After the last hop, settle softly onto your heels.',
+    ],
+    mistakes: [
+      ['Bending the knees a lot', 'Think "stiff springs": the bounce comes from your ankles.'],
+      ['Heels touching down', 'Stay up on the balls of your feet the whole set.'],
+      ['Jumping too high', 'Height doesn\'t matter here. Short, fast contacts do.'],
+    ],
+    next: 'squat-jump',
+  },
+  {
+    slug: 'squat-jump', title: 'Squat Jump', level: 'foundation', summary: 'Pure concentric power',
+    body: 'Full body', minutes: 3, equipment: 'None',
+    why: 'The simplest true jump. It links your arm swing, hips and legs into one movement and builds the take-off and landing pattern you\'ll use in every other jump.',
+    dose: '3 sets × 6 reps', rest: '60–90 s between sets',
+    steps: [
+      'Stand with your feet hip-width apart and your chest tall.',
+      'Sink your hips back into a quarter squat and swing your arms behind you.',
+      'Swing your arms up hard and push the floor away to jump straight up.',
+      'In the air, reach full extension with your toes pointed.',
+      'Land on the balls of your feet and let your hips and knees bend softly.',
+      'Stand tall and reset before the next rep.',
+    ],
+    mistakes: [
+      ['Arms hanging by your sides', 'A strong arm swing adds about 10% to your jump height.'],
+      ['Squatting too deep', 'A quarter squat is enough. Deeper is slower.'],
+      ['Stiff-legged landing', 'Land like you\'re sitting into a chair.'],
+    ],
+    next: 'box-jump',
+  },
+  {
+    slug: 'lateral-bounds', title: 'Lateral Bounds', level: 'reactive', summary: 'Frontal-plane control',
+    body: 'Hips', minutes: 4, equipment: 'None',
+    why: 'Most sports move side to side, not just forwards. Lateral bounds build hip power and knee control for cutting and changing direction.',
+    dose: '3 sets × 6 per side', rest: '60 s between sets',
+    steps: [
+      'Balance on your right leg with your knee slightly bent.',
+      'Sink into your hip and swing your arms across your body.',
+      'Push sideways off the outside of your foot.',
+      'Reach out with your left leg and land on it, about one big step away.',
+      'Stick the landing on one foot with your knee over your toes, then bound back.',
+    ],
+    mistakes: [
+      ['Knee falling inward on landing', 'Keep your kneecap pointing over your second toe.'],
+      ['Bounding before you\'re stable', 'Hold each landing for a full beat first.'],
+      ['Trunk tipping over', 'Keep your chest up and over your hips.'],
+    ],
+    next: 'hurdle-hops',
+  },
+  {
+    slug: 'hurdle-hops', title: 'Hurdle Hops', level: 'reactive', summary: 'Short ground contacts',
+    body: 'Lower body', minutes: 4, equipment: '3 mini hurdles (15–30 cm), or cones',
+    why: 'This is where jumping becomes springy. Hurdle hops train you to spend as little time on the floor as possible between jumps, which is how sprinters and dunkers produce force.',
+    dose: '4 sets × 3 hurdles', rest: '90 s between sets',
+    steps: [
+      'Line up 3 mini hurdles about a stride apart and stand behind the first one.',
+      'Dip and swing your arms back.',
+      'Jump up and over, pulling your knees toward your chest.',
+      'Land on the balls of your feet and pop straight into the next hop.',
+      'Stick the last landing and walk back to the start.',
+    ],
+    mistakes: [
+      ['Sinking deep between hops', 'Short, springy contacts. Think "hot floor".'],
+      ['Clipping the hurdle', 'Lift your knees, not your heels, and start with lower hurdles.'],
+      ['Arms frozen', 'Swing your arms with every hop to keep the rhythm.'],
+    ],
+    next: 'broad-jump',
+  },
+  {
+    slug: 'box-jump', title: 'Box Jump', level: 'power', summary: 'Hip extension, safe landings',
+    body: 'Full body', minutes: 5, equipment: 'Sturdy box or step, 30–60 cm',
+    why: 'The box lets you jump high without the impact of landing from that height. It\'s great for building explosive hip power with very little stress on your joints.',
+    dose: '4 sets × 4 reps', rest: '90 s between sets',
+    steps: [
+      'Stand a short step from a sturdy box.',
+      'Hinge your hips back and swing your arms behind you.',
+      'Swing your arms up and jump, pulling your knees up.',
+      'Land softly on the box in a squat, with your whole foot on top.',
+      'Stand tall on the box.',
+      'Step down one foot at a time. Never jump down.',
+    ],
+    mistakes: [
+      ['Choosing a box that\'s too high', 'If you land in a deep squat, the box is too high. Go lower.'],
+      ['Jumping down backwards', 'Always step down. It saves your Achilles tendons.'],
+      ['Landing on your toes on the edge', 'Get your whole foot onto the box.'],
+    ],
+    next: 'depth-jump',
+  },
+  {
+    slug: 'broad-jump', title: 'Broad Jump', level: 'power', summary: 'Horizontal force production',
+    body: 'Posterior chain', minutes: 4, equipment: 'None, just open floor',
+    why: 'Jumping forward recruits your glutes and hamstrings, the muscles behind acceleration. It\'s also an easy way to measure your progress with a tape measure.',
+    dose: '4 sets × 3 reps', rest: '90 s between sets',
+    steps: [
+      'Stand with your feet hip-width apart and your toes at a line.',
+      'Hinge: push your hips back and swing your arms far behind you.',
+      'Swing forward and push the floor away, jumping out at about 45 degrees.',
+      'In the air, pull your knees forward and reach with your heels.',
+      'Land with soft knees and your hips back, and stick it. No extra steps.',
+    ],
+    mistakes: [
+      ['Falling forward on landing', 'Only measure jumps you can stick.'],
+      ['Jumping too flat', 'Aim up and out, not just out.'],
+      ['Weak arm swing', 'Your arms start the jump. Swing them hard.'],
+    ],
+    next: 'single-leg-bounds',
+  },
+  {
+    slug: 'depth-jump', title: 'Depth Jump', level: 'elite', summary: 'Maximal reactive strength',
+    body: 'Full body', minutes: 6, equipment: 'Sturdy box, 20–40 cm',
+    why: 'The classic shock-training drill. Dropping in loads your tendons like a slingshot so the jump that follows is more explosive than you could manage from standing.',
+    dose: '3 sets × 4 reps', rest: '2 min between sets',
+    steps: [
+      'Stand tall at the edge of a low box.',
+      'Step off. Don\'t jump off: let gravity do the work.',
+      'Fall with your legs ready and your arms back.',
+      'The moment you land, explode straight up. Minimal time on the floor.',
+      'Land softly and stick it, then step back onto the box.',
+    ],
+    mistakes: [
+      ['Starting from too high', 'If your heels slam down, the box is too high.'],
+      ['Pausing on the floor', 'It\'s "hit and go". The bounce is the point.'],
+      ['Jumping off the box', 'Step off so every drop is the same height.'],
+    ],
+    next: 'single-leg-bounds',
+  },
+  {
+    slug: 'single-leg-bounds', title: 'Single-Leg Bounds', level: 'elite', summary: 'Unilateral power & stiffness',
+    body: 'Lower body', minutes: 5, equipment: 'Open floor, about 4 m',
+    why: 'Running is a series of single-leg jumps. These hops build the stiffness and power each leg needs on its own and expose any left-right imbalance.',
+    dose: '3 sets × 3 hops per leg', rest: '2 min between sets',
+    steps: [
+      'Balance on one leg with your knee soft.',
+      'Sink and swing both arms back.',
+      'Push off and drive your free knee up and forward.',
+      'Land on the same foot, under your hips, and push off again straight away.',
+      'Stick the final landing, then put both feet down.',
+    ],
+    mistakes: [
+      ['Landing too far in front of you', 'Land with your foot under your hips, not out in front.'],
+      ['Collapsing at the hip', 'Keep your pelvis level and squeeze the glute of your standing leg.'],
+      ['Trying for distance too soon', 'Rhythm first, then distance.'],
+    ],
+    next: null,
+  },
+];
+
+export const BY_SLUG = Object.fromEntries(MOVES.map((m) => [m.slug, m]));

@@ -1,0 +1,14 @@
+{
+  "name": "plyo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "approve": "node --env-file=.env scripts/approve.mjs",
+    "serve": "python3 -m http.server 8000",
+    "build:athlete": "blender -b --factory-startup -P blender/build.py -- --posters assets/posters",
+    "check:athlete": "blender -b --factory-startup -P blender/check.py"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.49.0"
+  }
+}

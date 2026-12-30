@@ -32,7 +32,10 @@
         <li><a href="#library">Moves</a></li>
         <li><a href="#path">Path</a></li>
       </ul>
-      <a href="#waitlist" class="btn btn-sm btn-primary">Get early access</a>
+      <div class="nav-actions">
+        <a href="login.html" class="nav-login">Log in</a>
+        <a href="#waitlist" class="btn btn-sm btn-primary">Get early access</a>
+      </div>
     </nav>
   </header>
 
@@ -200,15 +203,42 @@
       </div>
 
       <div class="moves">
-        <article class="move glass" data-level="foundation"><span class="lvl">Foundation</span><h4>Snap-down</h4><p>Learn to absorb force fast</p><span class="move-meta">Lower body · 2 min</span></article>
-        <article class="move glass" data-level="foundation"><span class="lvl">Foundation</span><h4>Pogo Hops</h4><p>Ankle stiffness &amp; rhythm</p><span class="move-meta">Ankles · 3 min</span></article>
-        <article class="move glass" data-level="foundation"><span class="lvl">Foundation</span><h4>Squat Jump</h4><p>Pure concentric power</p><span class="move-meta">Full body · 3 min</span></article>
-        <article class="move glass" data-level="reactive"><span class="lvl">Reactive</span><h4>Lateral Bounds</h4><p>Frontal-plane control</p><span class="move-meta">Hips · 4 min</span></article>
-        <article class="move glass" data-level="reactive"><span class="lvl">Reactive</span><h4>Hurdle Hops</h4><p>Short ground contacts</p><span class="move-meta">Lower body · 4 min</span></article>
-        <article class="move glass" data-level="power"><span class="lvl">Power</span><h4>Box Jump</h4><p>Hip extension, safe landings</p><span class="move-meta">Full body · 5 min</span></article>
-        <article class="move glass" data-level="power"><span class="lvl">Power</span><h4>Broad Jump</h4><p>Horizontal force production</p><span class="move-meta">Posterior chain · 4 min</span></article>
-        <article class="move glass" data-level="elite"><span class="lvl">Elite</span><h4>Depth Jump</h4><p>Maximal reactive strength</p><span class="move-meta">Full body · 6 min</span></article>
-        <article class="move glass" data-level="elite"><span class="lvl">Elite</span><h4>Single-Leg Bounds</h4><p>Unilateral power &amp; stiffness</p><span class="move-meta">Lower body · 5 min</span></article>
+        <button type="button" class="move glass" data-level="foundation" data-slug="snap-down" aria-label="Watch the Snap-down demo">
+          <span class="move-art"><img src="assets/posters/snap-down.webp" alt="" loading="lazy" width="320" height="320" /><span class="move-play"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg> Watch</span></span>
+          <span class="lvl">Foundation</span><h4>Snap-down</h4><p>Learn to absorb force fast</p><span class="move-meta">Lower body · 2 min</span>
+        </button>
+        <button type="button" class="move glass" data-level="foundation" data-slug="pogo-hops" aria-label="Watch the Pogo Hops demo">
+          <span class="move-art"><img src="assets/posters/pogo-hops.webp" alt="" loading="lazy" width="320" height="320" /><span class="move-play"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg> Watch</span></span>
+          <span class="lvl">Foundation</span><h4>Pogo Hops</h4><p>Ankle stiffness &amp; rhythm</p><span class="move-meta">Ankles · 3 min</span>
+        </button>
+        <button type="button" class="move glass" data-level="foundation" data-slug="squat-jump" aria-label="Watch the Squat Jump demo">
+          <span class="move-art"><img src="assets/posters/squat-jump.webp" alt="" loading="lazy" width="320" height="320" /><span class="move-play"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg> Watch</span></span>
+          <span class="lvl">Foundation</span><h4>Squat Jump</h4><p>Pure concentric power</p><span class="move-meta">Full body · 3 min</span>
+        </button>
+        <button type="button" class="move glass" data-level="reactive" data-slug="lateral-bounds" aria-label="Watch the Lateral Bounds demo">
+          <span class="move-art"><img src="assets/posters/lateral-bounds.webp" alt="" loading="lazy" width="320" height="320" /><span class="move-play"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg> Watch</span></span>
+          <span class="lvl">Reactive</span><h4>Lateral Bounds</h4><p>Frontal-plane control</p><span class="move-meta">Hips · 4 min</span>
+        </button>
+        <button type="button" class="move glass" data-level="reactive" data-slug="hurdle-hops" aria-label="Watch the Hurdle Hops demo">
+          <span class="move-art"><img src="assets/posters/hurdle-hops.webp" alt="" loading="lazy" width="320" height="320" /><span class="move-play"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg> Watch</span></span>
+          <span class="lvl">Reactive</span><h4>Hurdle Hops</h4><p>Short ground contacts</p><span class="move-meta">Lower body · 4 min</span>
+        </button>
+        <button type="button" class="move glass" data-level="power" data-slug="box-jump" aria-label="Watch the Box Jump demo">
+          <span class="move-art"><img src="assets/posters/box-jump.webp" alt="" loading="lazy" width="320" height="320" /><span class="move-play"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg> Watch</span></span>
+          <span class="lvl">Power</span><h4>Box Jump</h4><p>Hip extension, safe landings</p><span class="move-meta">Full body · 5 min</span>
+        </button>
+        <button type="button" class="move glass" data-level="power" data-slug="broad-jump" aria-label="Watch the Broad Jump demo">
+          <span class="move-art"><img src="assets/posters/broad-jump.webp" alt="" loading="lazy" width="320" height="320" /><span class="move-play"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg> Watch</span></span>
+          <span class="lvl">Power</span><h4>Broad Jump</h4><p>Horizontal force production</p><span class="move-meta">Posterior chain · 4 min</span>
+        </button>
+        <button type="button" class="move glass" data-level="elite" data-slug="depth-jump" aria-label="Watch the Depth Jump demo">
+          <span class="move-art"><img src="assets/posters/depth-jump.webp" alt="" loading="lazy" width="320" height="320" /><span class="move-play"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg> Watch</span></span>
+          <span class="lvl">Elite</span><h4>Depth Jump</h4><p>Maximal reactive strength</p><span class="move-meta">Full body · 6 min</span>
+        </button>
+        <button type="button" class="move glass" data-level="elite" data-slug="single-leg-bounds" aria-label="Watch the Single-Leg Bounds demo">
+          <span class="move-art"><img src="assets/posters/single-leg-bounds.webp" alt="" loading="lazy" width="320" height="320" /><span class="move-play"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg> Watch</span></span>
+          <span class="lvl">Elite</span><h4>Single-Leg Bounds</h4><p>Unilateral power &amp; stiffness</p><span class="move-meta">Lower body · 5 min</span>
+        </button>
       </div>
     </section>
 
@@ -293,7 +323,8 @@
         <p>Join the waitlist and be first to train when Plyo launches.</p>
         <form class="cta-form glass" id="waitlist-form">
           <label for="email" class="sr-only">Email address</label>
-          <input id="email" type="email" placeholder="you@email.com" required autocomplete="email" />
+          <input id="email" name="email" type="email" placeholder="you@email.com" required autocomplete="email" />
+          <input class="hp" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <button type="submit" class="btn btn-primary">Get early access</button>
         </form>
         <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
@@ -311,7 +342,62 @@
     <small>© <span id="year"></span> Plyo. Train smart. Land soft.</small>
   </footer>
 
+
+  <!-- Move coach: 3D demo, phase-by-phase cues, how-to and common mistakes -->
+  <dialog class="coach" id="coach" aria-labelledby="coach-title">
+    <div class="coach-grid">
+      <div class="coach-stage">
+        <plyo-figure id="coach-fig" exercise="squat-jump" aria-label="3D demo of the selected move"></plyo-figure>
+        <div class="coach-cue" id="coach-cue" aria-live="polite"><span class="coach-step" id="coach-step">1</span><span id="coach-cue-text"></span></div>
+        <div class="coach-views" role="group" aria-label="Camera angle">
+          <button type="button" data-view="side">Side</button>
+          <button type="button" data-view="three-quarter">3/4</button>
+          <button type="button" data-view="front">Front</button>
+        </div>
+        <p class="coach-hint">Drag to rotate</p>
+        <div class="coach-bar">
+          <div class="coach-timeline" id="coach-timeline" role="slider" tabindex="0" aria-label="Scrub through the move" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="coach-segs" id="coach-segs"></div>
+            <span class="coach-head" id="coach-head"></span>
+          </div>
+          <div class="coach-controls">
+            <button type="button" class="coach-btn" id="coach-prev" aria-label="Back one frame"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="coach-btn coach-play" id="coach-play" aria-label="Pause" autofocus></button>
+            <button type="button" class="coach-btn" id="coach-next" aria-label="Forward one frame"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="coach-speed" role="group" aria-label="Playback speed">
+              <button type="button" data-speed="0.25">¼×</button>
+              <button type="button" data-speed="0.5">½×</button>
+              <button type="button" data-speed="1">1×</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="coach-info">
+        <div class="coach-top">
+          <span class="lvl" id="coach-level">Foundation</span>
+          <button type="button" class="coach-close" id="coach-close" aria-label="Close">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <h3 id="coach-title">Squat Jump</h3>
+        <p class="coach-why" id="coach-why"></p>
+        <dl class="coach-facts">
+          <div><dt>Dose</dt><dd id="coach-dose"></dd></div>
+          <div><dt>Rest</dt><dd id="coach-rest"></dd></div>
+          <div><dt>Gear</dt><dd id="coach-gear"></dd></div>
+        </dl>
+        <h4>How to do it</h4>
+        <ol class="coach-steps" id="coach-steps"></ol>
+        <h4>Common mistakes</h4>
+        <ul class="coach-mistakes" id="coach-mistakes"></ul>
+        <button type="button" class="btn btn-ghost coach-nextmove" id="coach-nextmove" hidden></button>
+      </div>
+    </div>
+  </dialog>
+
   <script type="module" src="plyo-figure.js"></script>
+  <script type="module" src="js/coach.js"></script>
   <script src="main.js"></script>
+  <script type="module" src="js/waitlist.js"></script>
 </body>
 </html>
