@@ -1,4 +1,4 @@
-"""The nine Plyo moves, choreographed for beginners.
+"""The Plyo moves, choreographed for beginners.
 
 Every move is a function of time that returns a pose for rig.solve().
 Conventions (all metres / seconds / radians):
@@ -9,8 +9,10 @@ Conventions (all metres / seconds / radians):
 Flight phases are true ballistics (g = 9.81), so airtime always matches
 jump height and nothing floats.
 """
+import os
 from math import sqrt, pi, sin, radians, exp
 from rig import BALL_Z
+from humanize import humanize
 
 G = 9.81
 BZ = BALL_Z
@@ -125,6 +127,11 @@ def smooth(a, b, t):
         return 1.0
     s = (t - a) / (b - a)
     return s * s * (3 - 2 * s)
+
+
+def toe_ease(z, surface=BZ, full=.75):
+    """Toes stay flat until the forefoot has cleared the surface, so they never dip into it."""
+    return full * smooth(surface + .004, surface + .07, z)
 
 
 def T3(keys):
@@ -596,13 +603,13 @@ def single_leg_bounds():
     F = Flights([(tos[k], lands[k], .96, .92, balls[k] + .15, balls[k + 1] - .15) for k in range(3)])
     tl = lands[-1]
     D = tl + 1.15
-    zk = [(0, .905), (.40, .905), (.68, .78), (lands[0] + .10, .80), (lands[1] + .10, .80),
+    zk = [(0, .905), (.20, .905), (.45, .78), (lands[0] + .10, .80), (lands[1] + .10, .80),
           (tl + .22, .74), (tl + .55, .76), (tl + .80, .84), (tl + 1.0, STAND_Z), (D, STAND_Z)]
     hz = F.z_track(zk, absorb=.85)
-    hf = F.fwd_track([(0, 0), (.40, 0), (.68, -.06), (tl + .22, balls[3] - .10), (tl + .55, balls[3] - .10),
+    hf = F.fwd_track([(0, 0), (.20, 0), (.45, -.06), (tl + .22, balls[3] - .10), (tl + .55, balls[3] - .10),
                       (tl + 1.0, balls[3]), (D, balls[3])])
     hx = track([(0, -.05), (tl + .6, -.05), (tl + 1.0, 0), (D, 0)])
-    lk = [(0, .10), (.40, .10), (.68, .45), (t1, .30)]
+    lk = [(0, .10), (.20, .10), (.45, .45), (t1, .30)]
     for k in range(3):
         lk += [(tos[k] + fl / 2, .20), (lands[k], .28)]
         if k < 2:
@@ -611,7 +618,7 @@ def single_leg_bounds():
     lean = track(lk)
 
     # Hop leg (R): absolute keys on the ground, a heel-up recovery in the air
-    rk, rp = [(0, 0, BZ)], [(0, 0), (.55, 0), (t1, .80)]
+    rk, rp = [(0, 0, BZ)], [(0, 0), (.50, 0), (t1, .80)]
     for k in range(3):
         a, b, t0 = balls[k], balls[k + 1], tos[k]
         rk += [(t0, a, BZ), (t0 + fl * .30, a + .22, .24), (t0 + fl * .62, a + .62, .26),
@@ -624,8 +631,8 @@ def single_leg_bounds():
     rf, rz, rpitch = track([(t, f) for t, f, _ in rk]), track([(t, z) for t, _, z in rk]), track(rp)
 
     # Free leg (L): knee drives forward in the air, sweeps back on contact; placed relative to the hip
-    ofk = [(0, -.14), (.40, -.14), (.68, -.24), (t1, -.10)]
-    ozk = [(0, .70), (.40, .70), (.68, .62), (t1, .58)]
+    ofk = [(0, -.14), (.20, -.14), (.45, -.24), (t1, -.10)]
+    ozk = [(0, .70), (.20, .70), (.45, .62), (t1, .58)]
     for k in range(3):
         ofk += [(tos[k] + fl * .55, .30), (lands[k], .14)]
         ozk += [(tos[k] + fl * .55, .45), (lands[k], .52)]
@@ -638,14 +645,14 @@ def single_leg_bounds():
     lz_down = track([(0, 0), (tl + .55, 0), (tl + .80, 1), (D, 1)])
     lp = track([(0, .5), (tl + .55, .5), (tl + .80, 0), (D, 0)])
 
-    sk = [(0, .15), (.40, .15), (.68, -.80), (t1, 1.15)]
+    sk = [(0, .15), (.20, .15), (.45, -.80), (t1, 1.15)]
     for k in range(3):
         sk += [(tos[k] + fl * .55, 1.1), (lands[k], .5)]
         if k < 2:
             sk += [(lands[k] + .12, -.5), (tos[k + 1], 1.1)]
     sk += [(tl + .22, .80), (tl + .55, .75), (tl + 1.0, .1), (D, .1)]
     sw = track(sk)
-    el = track([(0, .3), (.68, .35), (tl, .45), (tl + .55, .6), (tl + 1.0, .15), (D, .15)])
+    el = track([(0, .3), (.45, .35), (tl, .45), (tl + .55, .6), (tl + 1.0, .15), (D, .15)])
 
     def at(t):
         l = lean(t)
@@ -659,7 +666,7 @@ def single_leg_bounds():
         return pose(x, f, z, l, feet, sym_arms(sw(t), el(t), l))
     return dict(slug='single-leg-bounds', duration=D, view='side', at=at, fade=True, phases=[
         dict(phase='ready', at=0.0, cue='Balance on one leg, soft knee'),
-        dict(phase='load', at=.40, cue='Sink and swing your arms back'),
+        dict(phase='load', at=.20, cue='Sink and swing your arms back'),
         dict(phase='bound', at=t1, cue='Drive the free knee up and forward'),
         dict(phase='contact', at=lands[0], cue='Land on the same foot, under your hip'),
         dict(phase='rhythm', at=tos[1] + .1, cue='Push off again. Stay tall'),
@@ -668,4 +675,257 @@ def single_leg_bounds():
     ])
 
 
-ALL = [snap_down, pogo_hops, squat_jump, lateral_bounds, hurdle_hops, box_jump, broad_jump, depth_jump, single_leg_bounds]
+# ----------------------------------------------------------------------------
+# 10 & 11. Reverse lunge to knee drive (right leg stands, left leg works)
+#   lunge-knee-drive          flat floor, controlled: drive the knee up and balance
+#   deficit-lunge-knee-drive  front foot on a low step for a deeper lunge, then an
+#                             explosive drive that hops the standing foot off the step
+# ----------------------------------------------------------------------------
+DEFICIT_H, DEFICIT_DEPTH = .12, .44
+
+
+def _lunge_knee_drive(deficit):
+    DH = DEFICIT_H if deficit else 0.0
+    SZ = BZ + DH                         # ball height of a foot standing on the step / floor
+    ZS = DH + STAND_Z                    # standing hip height
+    ZL = DH + (.62 if deficit else .60)  # bottom of the lunge (back knee just off the floor)
+    FL = -.36 if deficit else -.34       # hip fwd at the bottom
+    BACK = -.88                          # back foot ball fwd, always on the floor
+    KNEE_F, KNEE_DZ = .40, .43           # free-foot ball relative to the hip at knee height
+    if deficit:   # fast and explosive, two reps
+        reps = [dict(s=.30, touch=.72, b=.90, d=1.00, o=1.34, l=1.60, h=1.86),
+                dict(s=1.86, touch=2.28, b=2.46, d=2.54, o=2.88, l=3.14, h=3.55)]
+        down, D = 4.05, 4.3
+    else:         # controlled, with a balance hold at the top
+        reps = [dict(s=.40, touch=1.02, b=1.20, d=1.45, u=2.05, h=2.65),
+                dict(s=2.65, touch=3.27, b=3.45, d=3.70, u=4.30, h=4.85)]
+        down, D = 5.40, 5.6
+
+    zk, fk, xk = [(0, ZS), (reps[0]['s'], ZS)], [(0, 0), (reps[0]['s'], 0)], [(0, 0), (reps[0]['s'], 0)]
+    lk = [(0, .04), (reps[0]['s'], .04)]
+    spans = []
+    # free (left) foot: fwd, z, pitch
+    ff, fz, fp = [(0, 0)], [(0, SZ)], [(0, 0)]
+    # standing (right) foot pitch
+    sp = [(0, 0)]
+    # arms: swing / elbow per side
+    aL, aR = [(0, .08, .15)], [(0, .08, .15)]
+    for i, r in enumerate(reps):
+        s, touch, b, d, h = r['s'], r['touch'], r['b'], r['d'], r['h']
+        top = r['o'] if deficit else r['u']
+        # step back into the lunge
+        if i == 0:
+            ff += [(s, 0), (s + .05, -.01), (s + .12, -.10), (s + .32, -.48)]
+            fz += [(s, SZ), (s + .05, SZ + .02), (s + .12, SZ + .07), (s + .32, DH + .13)]
+            fp += [(s, 0), (s + .05, .25), (s + .12, .45), (s + .32, .70)]
+        else:
+            ff += [(s, KNEE_F), (s + .18, .05), (s + .38, -.46)]
+            fz += [(s, ZS - KNEE_DZ), (s + .18, DH + .26), (s + .38, DH + .15)]
+            fp += [(s, -.10), (s + .18, .35), (s + .38, .70)]
+        ff += [(touch, BACK), (b, BACK), (d + .10, BACK)]
+        fz += [(touch, BZ + .012), (touch + .07, BZ), (d + .10, BZ)]
+        fp += [(touch, .95), (d, .95), (d + .10, 1.15)]
+        zk += [(touch, ZL + .10), (b, ZL), (d, ZL)]
+        fk += [(touch, FL + .06), (b, FL), (d, FL), (top, 0), (h, 0)]
+        xk += [(b, 0), (d, 0), (top, -.03), (h, -.03)]
+        lk += [(touch, .18), (b, .22), (d, .24), (top, .05), (h, .05)]
+        # drive: back foot pushes off its toes, swings under the hip, knee rises to hip height
+        if deficit:   # the knee drives through take-off and peaks with the hop
+            o = r['o']
+            ff += [(d + .12, BACK), (d + .18, -.70), (d + .26, -.30), (o, .10), (o + .12, KNEE_F), (h, KNEE_F)]
+            fz += [(d + .12, BZ + .02), (d + .18, BZ + .06), (d + .26, DH + .26), (o, ZS - .60), (o + .12, ZS - KNEE_DZ), (h, ZS - KNEE_DZ)]
+            fp += [(d + .18, .95), (d + .26, .55), (o, .25), (o + .12, -.10), (h, -.10)]
+        else:
+            u = r['u']
+            ff += [(d + .22, -.82), (d + .30, -.52), (d + .42, -.12), (u, KNEE_F), (h, KNEE_F)]
+            fz += [(d + .22, BZ + .04), (d + .30, .20), (d + .42, DH + .30), (u, ZS - KNEE_DZ), (h, ZS - KNEE_DZ)]
+            fp += [(d + .22, 1.10), (d + .30, .85), (d + .42, .40), (u, -.10), (h, -.10)]
+        peak = top + (.12 if deficit else 0)
+        aL += [(b, .75, 1.25), (d, .70, 1.25), (peak, -.70 if deficit else -.60, 1.35), (h, -.62, 1.35)]
+        aR += [(b, -.45, 1.10), (d, -.40, 1.10), (peak, 1.35 if deficit else 1.15, 1.60), (h, 1.15, 1.60)]
+        if deficit:
+            o, l = r['o'], r['l']
+            spans.append((o, l, DH + .97, DH + .95, 0, 0))
+            last = i == len(reps) - 1
+            zk += [(l + .14, DH + .87), (h, ZS - (0 if last else .01))]
+            lk += [(o + .13, .02), (l, .08), (l + .14, .16)]
+            sp += [(d, 0), (d + .15, .15), (o, .65), (o + .10, .55), (l - .03, .35), (l, .30), (l + .12, 0), (h, 0)]
+        else:
+            zk += [(r['u'], ZS), (h, ZS)]
+            sp += [(h, 0)]
+    # last rep: put the free foot down beside the standing one and stand tall
+    h = reps[-1]['h']
+    ff += [(h + .20, .12), (down - .05, 0), (D, 0)]
+    fz += [(h + .20, ZS - .34), (down - .12, SZ + .05), (down - .05, SZ), (D, SZ)]
+    fp += [(h + .20, .10), (down - .05, 0), (D, 0)]
+    zk += [(down, ZS), (D, ZS)]
+    fk += [(down, 0), (D, 0)]
+    xk += [(down, 0), (D, 0)]
+    lk += [(down, .04), (D, .04)]
+    aL += [(down, .08, .15), (D, .08, .15)]
+    aR += [(down, .08, .15), (D, .08, .15)]
+    sp += [(D, 0)]
+
+    F = Flights(spans)
+    hz = F.z_track(zk, absorb=.8) if spans else track(zk)
+    hf, hx, lean = track(fk), track(xk), track(lk)
+    f_f, f_z, f_p, s_p = track(ff), track(fz), track(fp), track(sp)
+    sL, eL = track([(t, a) for t, a, _ in aL]), track([(t, e) for t, _, e in aL])
+    sR, eR = track([(t, a) for t, a, _ in aR]), track([(t, e) for t, _, e in aR])
+    # in the hop the knee rides up and down with the hips
+    ride = [(r['o'] - .10, r['o'], r['h'] - .05, r['h']) for r in reps] if deficit else []
+
+    def at(t):
+        z, l = hz(t), lean(t)
+        sz, fzz = SZ, f_z(t)
+        s = F.span(t)
+        if s:   # standing foot leaves the step along with the hips
+            line = s['z0'] + (s['z1'] - s['z0']) * (t - s['t0']) / s['T']
+            sz += max(0.0, z - line)
+        for a, b, c, d in ride:
+            w = smooth(a, b, t) * (1 - smooth(c, d, t))
+            fzz += w * (z - ZS)
+        surf = SZ if f_f(t) > -.30 else BZ
+        feet = {'R': dict(ball=(-.12, 0, sz), pitch=s_p(t), toe_follow=toe_ease(sz, SZ)),
+                'L': dict(ball=(.12, f_f(t), fzz), pitch=f_p(t), toe_follow=toe_ease(fzz, surf, .5))}
+        arms = {'L': arm(sL(t), eL(t), l), 'R': arm(sR(t), eR(t), l)}
+        return pose(hx(t), hf(t), z, l, feet, arms)
+
+    r0, r1 = reps
+    if deficit:
+        phases = [
+            dict(phase='ready', at=0.0, cue='Stand tall on the step, feet hip-width'),
+            dict(phase='step', at=r0['s'], cue='Step back off the step, long and soft'),
+            dict(phase='lunge', at=r0['touch'], cue='Sink deep: the step buys you extra range'),
+            dict(phase='drive', at=r0['d'], cue='Explode up through your front foot'),
+            dict(phase='flight', at=r0['o'], cue='Knee to hip height: your front foot leaves the step'),
+            dict(phase='land', at=r0['l'], cue='Land softly on the same foot, knee still high'),
+            dict(phase='step', at=r1['s'], cue='Straight back into the next lunge'),
+            dict(phase='drive', at=r1['d'], cue='Push the step away and drive the knee'),
+            dict(phase='stick', at=r1['l'], cue='Stick the landing on one foot for a beat'),
+            dict(phase='reset', at=r1['h'], cue='Foot down on the step. Switch legs after the set'),
+        ]
+        props = [dict(kind='box', fwd=-.08, height=DEFICIT_H, depth=DEFICIT_DEPTH)]
+    else:
+        phases = [
+            dict(phase='ready', at=0.0, cue='Stand tall, feet hip-width'),
+            dict(phase='step', at=r0['s'], cue='Step one foot back, long and soft'),
+            dict(phase='lunge', at=r0['touch'], cue='Lower until your back knee nearly brushes the floor'),
+            dict(phase='drive', at=r0['d'], cue='Push through your front foot, drive the back knee up'),
+            dict(phase='balance', at=r0['u'], cue='Knee at hip height. Hold your balance'),
+            dict(phase='step', at=r1['s'], cue='Same leg steps back again'),
+            dict(phase='drive', at=r1['d'], cue='Stand tall and drive the knee'),
+            dict(phase='balance', at=r1['u'], cue='Hold it. Standing knee soft, hips level'),
+            dict(phase='reset', at=r1['h'], cue='Foot down. Switch legs after the set'),
+        ]
+        props = []
+    return dict(slug='deficit-lunge-knee-drive' if deficit else 'lunge-knee-drive', duration=D, view='side',
+                at=at, props=props, phases=phases)
+
+
+def lunge_knee_drive():
+    return _lunge_knee_drive(False)
+
+
+def deficit_lunge_knee_drive():
+    return _lunge_knee_drive(True)
+
+
+# ----------------------------------------------------------------------------
+# 12. Speed skaters: continuous side-to-side bounds, the trail leg sweeping
+#     behind the landing leg and the arms swinging across like a skater
+# ----------------------------------------------------------------------------
+def speed_skaters():
+    W, HXA, ZA = .55, .45, .78           # foot x, hip x when absorbed, hip height when absorbed
+    TRAIL = (W - .04, -.40, .22)         # trail foot (x toward the stance side, fwd, z)
+    C, push, fl = .80, .22, .36          # one bound; push time; flight time
+    tb, N = .70, 4
+    tE = tb + N * C
+    D = tE + .95
+
+    spans, xk, zk, lk, rk = [], [(0, -.47), (.25, -.47)], [(0, .86), (.25, .86)], [(0, .25), (.25, .25)], [(0, -.03), (.25, -.03)]
+    feet = {'R': ([(0, -W, 0, BZ)], [(0, 0)]), 'L': ([(0, -TRAIL[0], TRAIL[1], TRAIL[2])], [(0, .45)])}
+    FWD = dict(sw=1.35, cr=.85, ab=.05, el=.85)
+    BCK = dict(sw=-.75, cr=0.0, ab=.55, el=.35)
+    arms_k = {'L': [(0, FWD)], 'R': [(0, BCK)]}
+
+    def mix(a, b, u):
+        return {k: a[k] + (b[k] - a[k]) * u for k in a}
+
+    for k in range(N):
+        s = 1 if k % 2 == 0 else -1
+        t0 = tb + k * C
+        tT, tL = t0 + push, t0 + push + fl
+        pusher, lander = ('R', 'L') if s > 0 else ('L', 'R')
+        spans.append((tT, tL, .90, .86, -s * .30, s * .32))
+        xk += [(t0, -s * HXA), (t0 + C, s * HXA)]
+        zk += [(t0, ZA), (t0 + C, ZA)]
+        lk += [(t0, .65), (tT, .40), (tT + fl / 2, .32), (tL, .45), (t0 + C, .65)]
+        rk += [(t0, -s * .06), (t0 + .10, s * .02), (tT, s * .18), (tT + fl / 2, s * .08), (tL, s * .02), (t0 + C, s * .06)]
+        p, pp = feet[pusher]
+        p += [(t0, -s * W, 0, BZ), (tT, -s * W, 0, BZ), (tT + .07, -s * (W - .06), -.05, .10),
+              (tT + .20, -s * .15, -.20, .20), (tL, s * .28, -.34, .23), (t0 + C, s * TRAIL[0], TRAIL[1], TRAIL[2])]
+        pp += [(t0, 0), (t0 + .10, .25), (tT, .80), (tT + .10, .65), (tL, .50), (t0 + C, .45)]
+        q, qp = feet[lander]
+        q += [(t0, -s * TRAIL[0], TRAIL[1], TRAIL[2]), (t0 + .12, -s * (W - .10), -.36, .21), (tT, -s * .30, -.22, .19),
+              (tT + .16, s * .10, -.06, .15), (tL - .06, s * W, 0, BZ + .035), (tL, s * W, 0, BZ), (t0 + C, s * W, 0, BZ)]
+        qp += [(t0, .45), (tT, .40), (tL - .06, .25), (tL, .20), (tL + .10, 0), (t0 + C, 0)]
+        a_from, a_to = (FWD, BCK) if s > 0 else (BCK, FWD)
+        arms_k['L'] += [(tT - .02, mix(a_from, a_to, .25)), (tL, mix(a_from, a_to, .85)), (t0 + C, a_to)]
+        arms_k['R'] += [(tT - .02, mix(a_to, a_from, .25)), (tL, mix(a_to, a_from, .85)), (t0 + C, a_from)]
+    # stick the last landing, then rise back to the ready pose (loops seamlessly)
+    xk += [(tE + .45, -HXA), (D, -.47)]
+    zk += [(tE + .45, ZA + .01), (D, .86)]
+    lk += [(tE + .45, .63), (D, .25)]
+    rk += [(tE + .45, -.05), (D, -.03)]
+    for side in 'LR':
+        k_, p_ = feet[side]
+        k_.append((D,) + k_[-1][1:])
+        p_.append((D, p_[-1][1]))
+        arms_k[side].append((D, arms_k[side][-1][1]))
+
+    F = Flights(spans)
+    hx, hz = F.fwd_track(xk), F.z_track(zk, absorb=.8)
+    hf = track([(0, -.03), (tb, -.09), (tE, -.09), (D, -.03)])
+    lean, roll = track(lk), track(rk)
+    ft = {}
+    for side in 'LR':
+        k_, p_ = feet[side]
+        ft[side] = [track([(e[0], e[i]) for e in k_]) for i in (1, 2, 3)] + [track(p_)]
+    at_ = {side: {n: track([(t, v[n]) for t, v in arms_k[side]]) for n in FWD} for side in 'LR'}
+
+    def at(t):
+        l = lean(t)
+        fe = {}
+        for side in 'LR':
+            x, f, z, p = (g(t) for g in ft[side])
+            fe[side] = dict(ball=(x, f, z), pitch=p, toe_follow=toe_ease(z))
+        ar = {side: arm(at_[side]['sw'](t), at_[side]['el'](t), l, at_[side]['ab'](t), cross=at_[side]['cr'](t))
+              for side in 'LR'}
+        return pose(hx(t), hf(t), hz(t), l, fe, ar, roll=roll(t))
+    ph = [
+        dict(phase='ready', at=0.0, cue='Balance on your right leg, left foot behind'),
+        dict(phase='load', at=.25, cue='Sink into the hip, chest forward like a skater'),
+        dict(phase='bound', at=tb, cue='Push sideways off the outside of your foot'),
+        dict(phase='land', at=tb + push + fl, cue='Land on the other foot. Trail leg sweeps behind'),
+        dict(phase='rhythm', at=tb + C + .05, cue='Swing your arms across and bound straight back'),
+        dict(phase='rhythm', at=tb + 2 * C + .05, cue='Hips low, chest over your knee'),
+        dict(phase='stick', at=tE, cue='Stick the last landing for a beat'),
+        dict(phase='reset', at=tE + .45, cue='Rise tall and breathe'),
+    ]
+    return dict(slug='speed-skaters', duration=D, view='three-quarter', at=at, phases=ph)
+
+
+RAW = [snap_down, pogo_hops, squat_jump, lateral_bounds, hurdle_hops, box_jump, broad_jump, lunge_knee_drive,
+       depth_jump, deficit_lunge_knee_drive, single_leg_bounds, speed_skaters]
+
+
+def _human(f):
+    def g():
+        return humanize(f())
+    g.__name__ = f.__name__
+    return g
+
+
+# PLYO_HUMANIZE=0 exports the raw choreography, for before/after comparisons
+ALL = RAW if os.environ.get('PLYO_HUMANIZE') == '0' else [_human(f) for f in RAW]

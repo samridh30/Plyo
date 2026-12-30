@@ -6,7 +6,7 @@ Landing page and invite-only member area for Plyo, a plyometrics tutorial app. P
 | --- | --- |
 | `index.html`, `styles.css`, `main.js` | Public landing page |
 | `plyo-figure.js`, `js/coach.js`, `js/moves-data.js` | 3D athlete element, the move coach player, and coaching content |
-| `assets/plyo-athlete.glb`, `assets/moves-anim.json`, `assets/posters/` | Character + 9 animations, phase timings/cues, card art (all generated) |
+| `assets/plyo-athlete.glb`, `assets/moves-anim.json`, `assets/posters/` | Character + 12 animations, phase timings/cues, card art (all generated) |
 | `blender/` | Python scripts that model, rig and animate the athlete in Blender |
 | `login.html`, `js/login.js` | Sign-in by emailed link (invited people only) |
 | `members.html`, `js/members.js` | Move library and video player for approved members |
@@ -29,11 +29,14 @@ The build needs Blender 4.4 or newer on your PATH (`brew install --cask blender`
 
 | Script | What it does |
 | --- | --- |
-| `blender/character.py` | Sculpts the body from lofted anatomy, fuses it with a voxel remesh, cuts kit seams, skins it to the rig |
+| `blender/character.py` | Sculpts the body from lofted anatomy, fuses it with a voxel remesh, skins it to the rig, and dresses it: training tank, athletic shorts with flared lime-trimmed hems, and a small Plyo mark on the chest |
 | `blender/rig.py` | Skeleton, plus a pose solver with two-bone leg IK so planted feet never slide |
-| `blender/moves.py` | The 9 moves as timed tracks. Every flight follows real ballistics (g = 9.81) |
+| `blender/moves.py` | The 12 moves as timed tracks. Every flight follows real ballistics (g = 9.81) |
+| `blender/humanize.py` | Makes every move read as a real person: follow-through, reactions to landings and take-offs, a steady gaze, pelvis and chest counter-rotation, weight shift, breathing and balance sway. Feet stay planted exactly where `moves.py` put them |
 | `blender/build.py` | Builds everything and exports `assets/`. Flags: `--only`, `--sheet DIR` (QA frames), `--mp4 DIR`, `--posters DIR`, `--blend FILE` |
 | `blender/check.py` | Reports floor penetration, planted-foot slide, prop clearance and IK over-reach per move |
+
+Set `PLYO_HUMANIZE=0` before a build or check to export the raw choreography, which is handy for before/after comparisons.
 
 To change a move, edit its keys in `blender/moves.py`, run `npm run check:athlete`, then `npm run build:athlete`. Coaching text (steps, mistakes, dose) is in `js/moves-data.js`, and the on-screen cue for each phase is in `moves.py`.
 

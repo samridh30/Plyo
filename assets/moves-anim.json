@@ -41,14 +41,14 @@
    ],
    "bounds": {
     "min": [
-     -0.298,
-     0.004,
-     -0.574
+     -0.338,
+     0.022,
+     -0.609
     ],
     "max": [
-     0.298,
-     2.252,
-     0.748
+     0.317,
+     2.259,
+     0.747
     ]
    }
   },
@@ -87,14 +87,14 @@
    ],
    "bounds": {
     "min": [
-     -0.297,
-     0.004,
-     -0.0
+     -0.306,
+     0.022,
+     -0.001
     ],
     "max": [
-     0.297,
+     0.308,
      1.965,
-     0.522
+     0.538
     ]
    }
   },
@@ -138,14 +138,14 @@
    ],
    "bounds": {
     "min": [
-     -0.298,
-     0.002,
-     -0.59
+     -0.314,
+     0.022,
+     -0.612
     ],
     "max": [
-     0.298,
-     2.609,
-     0.759
+     0.325,
+     2.614,
+     0.795
     ]
    }
   },
@@ -214,14 +214,14 @@
    ],
    "bounds": {
     "min": [
-     -0.916,
-     -0.007,
-     -0.0
+     -0.965,
+     0.022,
+     -0.014
     ],
     "max": [
-     0.916,
-     1.965,
-     0.512
+     0.953,
+     1.966,
+     0.535
     ]
    }
   },
@@ -274,14 +274,14 @@
    ],
    "bounds": {
     "min": [
-     -0.298,
-     0.001,
-     -0.545
+     -0.305,
+     0.022,
+     -0.573
     ],
     "max": [
-     0.298,
-     2.061,
-     2.696
+     0.323,
+     2.063,
+     2.733
     ]
    }
   },
@@ -337,14 +337,14 @@
    ],
    "bounds": {
     "min": [
-     -0.331,
-     -0.003,
-     -0.57
+     -0.342,
+     0.022,
+     -0.589
     ],
     "max": [
-     0.342,
+     0.353,
      2.285,
-     1.209
+     1.237
     ]
    }
   },
@@ -393,14 +393,80 @@
    ],
    "bounds": {
     "min": [
-     -0.298,
-     -0.007,
-     -0.554
+     -0.315,
+     0.022,
+     -0.578
     ],
     "max": [
-     0.298,
-     1.962,
-     1.906
+     0.331,
+     1.968,
+     1.916
+    ]
+   }
+  },
+  "lunge-knee-drive": {
+   "duration": 5.6,
+   "frames": 336,
+   "view": "side",
+   "fade": false,
+   "props": [],
+   "phases": [
+    {
+     "phase": "ready",
+     "at": 0.0,
+     "cue": "Stand tall, feet hip-width"
+    },
+    {
+     "phase": "step",
+     "at": 0.4,
+     "cue": "Step one foot back, long and soft"
+    },
+    {
+     "phase": "lunge",
+     "at": 1.02,
+     "cue": "Lower until your back knee nearly brushes the floor"
+    },
+    {
+     "phase": "drive",
+     "at": 1.45,
+     "cue": "Push through your front foot, drive the back knee up"
+    },
+    {
+     "phase": "balance",
+     "at": 2.05,
+     "cue": "Knee at hip height. Hold your balance"
+    },
+    {
+     "phase": "step",
+     "at": 2.65,
+     "cue": "Same leg steps back again"
+    },
+    {
+     "phase": "drive",
+     "at": 3.7,
+     "cue": "Stand tall and drive the knee"
+    },
+    {
+     "phase": "balance",
+     "at": 4.3,
+     "cue": "Hold it. Standing knee soft, hips level"
+    },
+    {
+     "phase": "reset",
+     "at": 4.85,
+     "cue": "Foot down. Switch legs after the set"
+    }
+   ],
+   "bounds": {
+    "min": [
+     -0.323,
+     0.022,
+     -0.698
+    ],
+    "max": [
+     0.295,
+     1.785,
+     0.645
     ]
    }
   },
@@ -451,14 +517,87 @@
    ],
    "bounds": {
     "min": [
-     -0.298,
-     0.012,
+     -0.312,
+     0.022,
      -0.47
     ],
     "max": [
-     0.298,
-     2.621,
-     1.103
+     0.356,
+     2.626,
+     1.148
+    ]
+   }
+  },
+  "deficit-lunge-knee-drive": {
+   "duration": 4.3,
+   "frames": 258,
+   "view": "side",
+   "fade": false,
+   "props": [
+    "prop__deficit-lunge-knee-drive__0"
+   ],
+   "phases": [
+    {
+     "phase": "ready",
+     "at": 0.0,
+     "cue": "Stand tall on the step, feet hip-width"
+    },
+    {
+     "phase": "step",
+     "at": 0.3,
+     "cue": "Step back off the step, long and soft"
+    },
+    {
+     "phase": "lunge",
+     "at": 0.72,
+     "cue": "Sink deep: the step buys you extra range"
+    },
+    {
+     "phase": "drive",
+     "at": 1.0,
+     "cue": "Explode up through your front foot"
+    },
+    {
+     "phase": "flight",
+     "at": 1.34,
+     "cue": "Knee to hip height: your front foot leaves the step"
+    },
+    {
+     "phase": "land",
+     "at": 1.6,
+     "cue": "Land softly on the same foot, knee still high"
+    },
+    {
+     "phase": "step",
+     "at": 1.86,
+     "cue": "Straight back into the next lunge"
+    },
+    {
+     "phase": "drive",
+     "at": 2.54,
+     "cue": "Push the step away and drive the knee"
+    },
+    {
+     "phase": "stick",
+     "at": 3.14,
+     "cue": "Stick the landing on one foot for a beat"
+    },
+    {
+     "phase": "reset",
+     "at": 3.55,
+     "cue": "Foot down on the step. Switch legs after the set"
+    }
+   ],
+   "bounds": {
+    "min": [
+     -0.302,
+     0.022,
+     -0.698
+    ],
+    "max": [
+     0.295,
+     2.064,
+     0.624
     ]
    }
   },
@@ -476,7 +615,7 @@
     },
     {
      "phase": "load",
-     "at": 0.4,
+     "at": 0.2,
      "cue": "Sink and swing your arms back"
     },
     {
@@ -507,14 +646,75 @@
    ],
    "bounds": {
     "min": [
-     -0.345,
-     -0.01,
-     -0.538
+     -0.366,
+     0.022,
+     -0.58
     ],
     "max": [
-     0.298,
-     2.017,
-     3.091
+     0.292,
+     2.019,
+     3.146
+    ]
+   }
+  },
+  "speed-skaters": {
+   "duration": 4.8500000000000005,
+   "frames": 291,
+   "view": "three-quarter",
+   "fade": false,
+   "props": [],
+   "phases": [
+    {
+     "phase": "ready",
+     "at": 0.0,
+     "cue": "Balance on your right leg, left foot behind"
+    },
+    {
+     "phase": "load",
+     "at": 0.25,
+     "cue": "Sink into the hip, chest forward like a skater"
+    },
+    {
+     "phase": "bound",
+     "at": 0.7,
+     "cue": "Push sideways off the outside of your foot"
+    },
+    {
+     "phase": "land",
+     "at": 1.28,
+     "cue": "Land on the other foot. Trail leg sweeps behind"
+    },
+    {
+     "phase": "rhythm",
+     "at": 1.55,
+     "cue": "Swing your arms across and bound straight back"
+    },
+    {
+     "phase": "rhythm",
+     "at": 2.35,
+     "cue": "Hips low, chest over your knee"
+    },
+    {
+     "phase": "stick",
+     "at": 3.9,
+     "cue": "Stick the last landing for a beat"
+    },
+    {
+     "phase": "reset",
+     "at": 4.35,
+     "cue": "Rise tall and breathe"
+    }
+   ],
+   "bounds": {
+    "min": [
+     -0.96,
+     0.022,
+     -0.561
+    ],
+    "max": [
+     0.926,
+     1.885,
+     0.436
     ]
    }
   }

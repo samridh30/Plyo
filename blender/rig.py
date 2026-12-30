@@ -216,6 +216,9 @@ def solve(p):
       pelvis         optional pelvis pitch (default 0.7 * lean)
       roll, yaw      body roll (+ = top toward +X) and heading
       head           extra head pitch (default keeps the gaze level-ish)
+      head_yaw/roll  head turn and tilt relative to the chest
+      pelvis_yaw     pelvis turn about the vertical (the spine unwinds it toward the chest)
+      twist          chest rotation about the spine; twist_roll: chest side-bend
       feet           {'L': {ball, pitch, yaw?, knee_out?}, 'R': {...}}
       arms           {'L': {swing, abd, elbow, elev, cross}, 'R': {...}}
     """
@@ -226,18 +229,20 @@ def solve(p):
     out = {}
 
     hip = Vector(p['hip'])
-    R_hips = Rb @ Rx(pelvis)
+    py = p.get('pelvis_yaw', 0.0)            # pelvis turn; the chest stays square unless twisted
+    R_hips = Rb @ Rz(py) @ Rx(pelvis)
     out['hips'] = G_hips = rigid(R_hips, hip, J['hip'])
 
-    R_spine = Rb @ Rx(pelvis + (lean - pelvis) * 0.5) @ Ry(p.get('twist_roll', 0.0) * 0.5)
+    R_spine = Rb @ Rz(py * 0.5) @ Rx(pelvis + (lean - pelvis) * 0.5) @ Ry(p.get('twist_roll', 0.0) * 0.5)
     out['spine'] = G_spine = rigid(R_spine, G_hips @ J['spine'], J['spine'])
     R_chest = Rb @ Rx(lean) @ Rz(p.get('twist', 0.0)) @ Ry(p.get('twist_roll', 0.0))
     out['chest'] = G_chest = rigid(R_chest, G_spine @ J['chest'], J['chest'])
 
     head_pitch = p.get('head', -lean * 0.55)
-    R_neck = R_chest @ Rx(head_pitch * 0.5)
+    hy, hr = p.get('head_yaw', 0.0), p.get('head_roll', 0.0)
+    R_neck = R_chest @ Rz(hy * 0.5) @ Ry(hr * 0.5) @ Rx(head_pitch * 0.5)
     out['neck'] = G_neck = rigid(R_neck, G_chest @ J['neck'], J['neck'])
-    R_head = R_chest @ Rx(head_pitch)
+    R_head = R_chest @ Rz(hy) @ Ry(hr) @ Rx(head_pitch)
     out['head'] = rigid(R_head, G_neck @ J['head'], J['head'])
 
     contact = {}

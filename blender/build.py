@@ -258,7 +258,8 @@ def main():
 
 POSTER = {'snap-down': (1.55, 60), 'pogo-hops': (.75, 35), 'squat-jump': (1.19, 35), 'lateral-bounds': (.72, 20),
           'hurdle-hops': (1.02, 70), 'box-jump': (1.32, 62), 'broad-jump': (1.27, 75), 'depth-jump': (1.49, 55),
-          'single-leg-bounds': (.93, 70)}
+          'single-leg-bounds': (.93, 70), 'lunge-knee-drive': (2.30, 65),
+          'deficit-lunge-knee-drive': (1.47, 65), 'speed-skaters': (1.45, 30)}
 
 
 def posters(o, rig, selected, props, meta):

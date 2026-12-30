@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.idea/
+.DS_Store
+blender/*.blend1
+blender/__pycache__/
